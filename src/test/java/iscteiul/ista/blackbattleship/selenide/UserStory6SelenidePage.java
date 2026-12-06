@@ -49,7 +49,7 @@ public class UserStory6SelenidePage {
             try {
                 playWithFriendButton.click();
                 return true;
-            } catch (ElementClickInterceptedException e) {
+            } catch (com.codeborne.selenide.ex.UIAssertionError | org.openqa.selenium.WebDriverException e) {
                 return false;
             }
         });

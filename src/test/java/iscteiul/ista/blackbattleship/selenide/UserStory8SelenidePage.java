@@ -47,7 +47,7 @@ public class UserStory8SelenidePage {
             try {
                 onlineOpponentOption.click();
                 return true;
-            } catch (ElementClickInterceptedException e) {
+            } catch (com.codeborne.selenide.ex.UIAssertionError | org.openqa.selenium.WebDriverException e) {
                 return false;
             }
         });

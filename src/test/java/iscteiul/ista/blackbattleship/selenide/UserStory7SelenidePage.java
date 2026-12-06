@@ -51,7 +51,7 @@ public class UserStory7SelenidePage {
             try {
                 playWithFriendButton.click();
                 return true;
-            } catch (ElementClickInterceptedException e) {
+            } catch (com.codeborne.selenide.ex.UIAssertionError | org.openqa.selenium.WebDriverException e) {
                 return false;
             }
         });
@@ -82,7 +82,7 @@ public class UserStory7SelenidePage {
             try {
                 joinPlayButton.click();
                 return true;
-            } catch (ElementClickInterceptedException e) {
+            } catch (com.codeborne.selenide.ex.UIAssertionError | org.openqa.selenium.WebDriverException e) {
                 return false;
             }
         });

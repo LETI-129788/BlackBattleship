@@ -43,7 +43,7 @@ public class IaraSelenidePage {
             try {
                 robot.click();
                 return true;
-            } catch (org.openqa.selenium.ElementClickInterceptedException e) {
+            } catch (com.codeborne.selenide.ex.UIAssertionError | WebDriverException e) {
                 return false;
             }
         });
@@ -225,7 +225,7 @@ public class IaraSelenidePage {
         const miss = cell.matches('.miss') ? cell : cell.querySelector('.miss');
         if (visible(miss)) return 'FALHA';
         const noHit = cell.querySelector('svg.intersection.no-hit');
-        if (!cell.classList.contains('null') && !cell.querySelector('.gift,.gift-taken') && visible(noHit)) return 'FALHA';
+        if (!cell.querySelector('.gift,.gift-taken') && visible(noHit)) return 'FALHA';
         return null;
         """;
 

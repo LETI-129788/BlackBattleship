@@ -63,7 +63,7 @@ public class UserStory1SelenidePage {
             try {
                 playVsRobotButton.click();
                 return true;
-            } catch (org.openqa.selenium.ElementClickInterceptedException e) {
+            } catch (com.codeborne.selenide.ex.UIAssertionError | org.openqa.selenium.WebDriverException e) {
                 return false;
             }
         });
