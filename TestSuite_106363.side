@@ -1,0 +1,203 @@
+{
+  "id": "a1b2c3d4-1063-4000-8000-106363000001",
+  "version": "2.0",
+  "name": "TestSuite_106363",
+  "url": "https://papergames.io/en/battleship",
+  "tests": [
+    {
+      "id": "a1b2c3d4-1063-4000-8000-106363000101",
+      "name": "UserStoryTest1",
+      "commands": [
+        {
+          "id": "106363-1-1",
+          "comment": "Abrir a página inicial da batalha naval",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-1-2",
+          "comment": "Maximizar a janela do navegador",
+          "command": "setWindowSize",
+          "target": "1440x1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-1-3",
+          "comment": "Clicar no botão Play vs robot para abrir o registo de convidado",
+          "command": "click",
+          "target": "xpath=//app-game-landing//button[.//span[normalize-space()='Play vs robot']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-1-4",
+          "comment": "Introduzir o nickname Nery106363 no formulário",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input[formcontrolname='username']",
+          "targets": [],
+          "value": "Nery106363"
+        },
+        {
+          "id": "106363-1-5",
+          "comment": "Clicar no botão Continue para confirmar o nickname",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog button[type='submit']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-1-6",
+          "comment": "Verificar que o nickname Nery106363 é apresentado na interface",
+          "command": "assertText",
+          "target": "css=span[appprofileopener].text-truncate",
+          "targets": [],
+          "value": "Nery106363"
+        }
+      ]
+    },
+    {
+      "id": "a1b2c3d4-1063-4000-8000-106363000102",
+      "name": "UserStoryTest2",
+      "commands": [
+        {
+          "id": "106363-2-1",
+          "comment": "Abrir a página inicial da batalha naval",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-2-2",
+          "comment": "Maximizar a janela do navegador",
+          "command": "setWindowSize",
+          "target": "1440x1000",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-2-3",
+          "comment": "Aguardar pelo título das regras do jogo",
+          "command": "waitForElementVisible",
+          "target": "xpath=//div[contains(@class,'cms-content')]//h2[normalize-space()='Rules of Battleship game online']",
+          "targets": [],
+          "value": "15000"
+        },
+        {
+          "id": "106363-2-4",
+          "comment": "Verificar que o conteúdo das regras está visível com informação de tabuleiros, navios e ataques",
+          "command": "assertElementPresent",
+          "target": "css=app-game-landing div.cms-content",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "a1b2c3d4-1063-4000-8000-106363000103",
+      "name": "UserStoryTest3",
+      "commands": [
+        {
+          "id": "106363-3-1",
+          "comment": "Abrir a página inicial da batalha naval",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-3-2",
+          "comment": "Verificar que o modo Play with a friend está disponível",
+          "command": "assertElementPresent",
+          "target": "xpath=//app-game-landing//div[contains(@class,'area-buttons')]//button[.//span[normalize-space()='Play with a friend']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-3-3",
+          "comment": "Verificar que o modo Play vs robot está disponível",
+          "command": "assertElementPresent",
+          "target": "xpath=//app-game-landing//div[contains(@class,'area-buttons')]//button[.//span[normalize-space()='Play vs robot']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-3-4",
+          "comment": "Verificar que o modo Play online está disponível",
+          "command": "assertElementPresent",
+          "target": "xpath=//app-game-landing//div[contains(@class,'area-buttons')]//button[contains(@class,'btn-secondary') and .//span[normalize-space()='Play online']]",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-3-5",
+          "comment": "Selecionar o modo Play online",
+          "command": "click",
+          "target": "xpath=//app-game-landing//div[contains(@class,'area-buttons')]//button[contains(@class,'btn-secondary') and .//span[normalize-space()='Play online']]",
+          "targets": [],
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "a1b2c3d4-1063-4000-8000-106363000104",
+      "name": "UserStoryTest4",
+      "commands": [
+        {
+          "id": "106363-4-1",
+          "comment": "Abrir a página inicial da batalha naval",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-4-2",
+          "comment": "Verificar que a tabela de classificação incorporada está visível",
+          "command": "assertElementPresent",
+          "target": "css=app-game-landing .area-buttons .leaderboard-container app-tournament-leaderboard",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-4-3",
+          "comment": "Clicar na ligação See all para aceder à classificação completa",
+          "command": "click",
+          "target": "xpath=//app-game-landing//div[contains(@class,'area-buttons')]//a[contains(@class,'btn-link') and normalize-space()='See all']",
+          "targets": [],
+          "value": ""
+        },
+        {
+          "id": "106363-4-4",
+          "comment": "Verificar que a tabela completa de classificação apresenta dados dos jogadores",
+          "command": "waitForElementVisible",
+          "target": "css=app-tournament-leaderboard table tr[app-tournament-leaderboard-player].item",
+          "targets": [],
+          "value": "15000"
+        }
+      ]
+    }
+  ],
+  "suites": [
+    {
+      "id": "a1b2c3d4-1063-4000-8000-106363000010",
+      "name": "TestSuite_106363",
+      "persistSession": false,
+      "parallel": false,
+      "timeout": 300,
+      "tests": [
+        "a1b2c3d4-1063-4000-8000-106363000101",
+        "a1b2c3d4-1063-4000-8000-106363000102",
+        "a1b2c3d4-1063-4000-8000-106363000103",
+        "a1b2c3d4-106363000104"
+      ]
+    }
+  ],
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": []
+}
