@@ -51,8 +51,10 @@ public class UserStory8SelenidePage {
                 return false;
             }
         });
-        sleep(1200);
-        executeJavaScript(BattleshipPage.COOKIES);
+        Wait().withTimeout(TIMEOUT).until(driver -> {
+            executeJavaScript(BattleshipPage.COOKIES);
+            return nicknameInput.is(visible) || driver.getCurrentUrl().matches(".*/en/r/[^/]+.*");
+        });
         if (nicknameInput.is(visible)) {
             nicknameInput.setValue("Player" + System.currentTimeMillis() % 100000);
             continueButton.shouldBe(enabled, TIMEOUT).click();
