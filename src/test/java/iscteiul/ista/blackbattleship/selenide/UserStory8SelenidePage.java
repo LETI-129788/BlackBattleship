@@ -23,7 +23,7 @@ public class UserStory8SelenidePage {
             "https://papergames.io/en/battleship";
     private static final Duration TIMEOUT = Duration.ofSeconds(20);
 
-    @FindBy(css = ".fw-normal:nth-child(2)")
+    @FindBy(xpath = "//app-game-landing//div[contains(@class,'area-buttons')]//button[contains(@class,'btn-secondary') and .//span[normalize-space()='Play online']]")
     private SelenideElement onlineOpponentOption;
 
     @FindBy(css = "app-guest-registration-dialog input[formcontrolname='username']")
@@ -53,7 +53,7 @@ public class UserStory8SelenidePage {
         });
         Wait().withTimeout(TIMEOUT).until(driver -> {
             executeJavaScript(BattleshipPage.COOKIES);
-            return nicknameInput.is(visible) || driver.getCurrentUrl().matches(".*/en/r/[^/]+.*");
+            return nicknameInput.is(visible) || driver.getCurrentUrl().matches(".*/en/[qr]/[^/]+.*");
         });
         if (nicknameInput.is(visible)) {
             nicknameInput.setValue("Player" + System.currentTimeMillis() % 100000);
@@ -65,7 +65,7 @@ public class UserStory8SelenidePage {
         return com.codeborne.selenide.Selenide.Wait()
                 .withTimeout(java.time.Duration.ofSeconds(30))
                 .until(driver ->
-                        driver.getCurrentUrl().matches(".*/en/r/[^/]+.*")
+                        driver.getCurrentUrl().matches(".*/en/[qr]/[^/]+.*")
                 );
     }
 
