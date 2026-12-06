@@ -37,3 +37,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# Allure generated results
+allure-results/
+
+# Maven generated files
+target/
+
+# IntelliJ local configuration
+.idea/
