@@ -1,0 +1,1254 @@
+{
+  "id": "9e731639-4b4b-4b7b-8157-d6f581a38084",
+  "version": "3.0",
+  "name": "TestSuite_129803",
+  "url": "https://papergames.io/en/battleship",
+  "urls": [
+    "https://papergames.io/en/battleship"
+  ],
+  "plugins": [],
+  "suites": [
+    {
+      "id": "0b13adbb-26b5-41ad-a30a-9873ac399d7d",
+      "name": "TestSuite_129803",
+      "parallel": false,
+      "persistSession": true,
+      "tests": [
+        "0c76da54-d12a-4fee-b8e9-20ae7522651d",
+        "9cb367a2-2c5a-453b-983c-53f84f80a5e2",
+        "1d08e893-5257-4380-b823-68b842f24dc0",
+        "2e574eb6-ecf7-4588-b2cc-e351f38f56f2"
+      ],
+      "timeout": 900000
+    }
+  ],
+  "tests": [
+    {
+      "id": "0c76da54-d12a-4fee-b8e9-20ae7522651d",
+      "name": "UserStoryTest9",
+      "commands": [
+        {
+          "id": "c7b1b3e4-aeb0-4207-8cf9-086bcd8dc1d5",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": "",
+          "comment": "Abrir a página da batalha naval."
+        },
+        {
+          "id": "ed8bb52e-3c5b-4b18-81c1-21ea91bac5ae",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da página e do eventual pedido de consentimento."
+        },
+        {
+          "id": "4ebd9399-4642-4afe-93f3-61f3ccc48160",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "4a9ce014-f316-405c-a298-e92e867cbc61",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "303a4af8-995e-4369-9794-fe1d653db1f8",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "5c465092-329a-46bb-945b-12da7448aba4",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "a08ad1ea-569f-4618-a1e6-e22108086bcc",
+          "command": "waitForElementPresent",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "15000",
+          "comment": "Aguardar o botão de jogo contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "182151e7-2774-4214-9627-741c6676424e",
+          "command": "runScript",
+          "target": "const b = Array.from(document.querySelectorAll('span.front,button')).find(e => e.textContent.trim() === 'Play vs robot'); if (b) b.scrollIntoView({block:'center'});",
+          "value": "",
+          "comment": "Deslocar a página até ao botão de jogo contra o robot."
+        },
+        {
+          "id": "f6c68ae5-9a37-4cc6-bba1-637a37dc4824",
+          "command": "click",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "",
+          "comment": "Iniciar uma partida contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "d2b5f391-6e5d-406d-a8f1-daa1a121495e",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento do modo de jogo e do eventual pedido de consentimento."
+        },
+        {
+          "id": "67e6cf33-eff5-4310-927c-fbbafd260962",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "442a28b6-fb34-4c80-a3a5-7d126c3dbe6a",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "0964753d-18f5-4574-8281-fb531814488e",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "0546f131-ca2a-4977-b488-aa448e9fa6b0",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "a38f725d-cea5-41f6-845f-b0687bb950a8",
+          "command": "executeScript",
+          "target": "return Array.from(document.querySelectorAll('app-guest-registration-dialog input')).some(e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden' && !e.disabled) ? 1 : 0;",
+          "value": "needsNickname",
+          "comment": "Verificar se o formulário visível de nickname está presente."
+        },
+        {
+          "id": "32dde159-045c-4550-b7ef-74c85ed19062",
+          "command": "if",
+          "target": "Number(${needsNickname}) === 1",
+          "value": "",
+          "comment": "Preencher o nickname apenas quando o formulário está presente."
+        },
+        {
+          "id": "a7c0957e-3488-4640-9ff9-81dab6bdf4c7",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "15000",
+          "comment": "Aguardar pelo campo de nickname."
+        },
+        {
+          "id": "087d2836-3d93-458d-bc9c-b21778e9b69d",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "",
+          "comment": "Selecionar o campo de nickname."
+        },
+        {
+          "id": "881ba553-acb2-4317-8c25-56c4416775db",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "Player129803",
+          "comment": "Introduzir o nickname do jogador."
+        },
+        {
+          "id": "1955b4c3-a05d-47b3-87ac-65259e23e36a",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog .align-items-center > .btn",
+          "value": "",
+          "comment": "Confirmar o nickname do jogador."
+        },
+        {
+          "id": "aa53ef44-13f1-4c73-b3b3-8a517ae02b68",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar o preenchimento opcional do nickname."
+        },
+        {
+          "id": "b76157cc-6710-4084-837a-a955146441e1",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da partida e do eventual pedido de consentimento."
+        },
+        {
+          "id": "727aac85-3276-4633-927c-980c1a45feea",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "9b97f4c2-6a68-4902-a24a-5fcf013bdc9f",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "01b02bcf-527d-46fc-ba20-b5af1782dfa1",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "188f36bf-1539-4604-a130-8d280770a1e0",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "f12aec79-7a92-4f8b-9f57-267ba3538f27",
+          "command": "waitForElementVisible",
+          "target": "css=.opponent app-battleship-board table",
+          "value": "20000",
+          "comment": "Aguardar o tabuleiro adversário da partida."
+        },
+        {
+          "id": "6d9874c8-d608-4732-ae69-fc62550c9479",
+          "command": "assertElementPresent",
+          "target": "css=.opponent app-battleship-board table",
+          "value": "",
+          "comment": "Confirmar que a partida contra o robot apresenta o tabuleiro adversário."
+        }
+      ]
+    },
+    {
+      "id": "9cb367a2-2c5a-453b-983c-53f84f80a5e2",
+      "name": "UserStoryTest10",
+      "commands": [
+        {
+          "id": "8899760d-8ba8-4361-80d1-c5a671582e7a",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": "",
+          "comment": "Abrir a página da batalha naval."
+        },
+        {
+          "id": "25ae38aa-de5b-4c99-8475-f881f1c6dc76",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da página e do eventual pedido de consentimento."
+        },
+        {
+          "id": "f71afb42-3956-4043-8ed8-056c3bca882c",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "94c49b84-b60f-4946-bed8-6b8a82dd47b4",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "7d610c2b-506b-4a8f-8d43-3822ad3ea564",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "88d8a954-acb7-49cc-ac71-0aaae26191e2",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "e6b08c7a-a2bb-4579-a78c-f9bff4abf479",
+          "command": "waitForElementPresent",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "15000",
+          "comment": "Aguardar o botão de jogo contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "3a13e830-5111-4c02-95b1-572ba3a7fcc7",
+          "command": "runScript",
+          "target": "const b = Array.from(document.querySelectorAll('span.front,button')).find(e => e.textContent.trim() === 'Play vs robot'); if (b) b.scrollIntoView({block:'center'});",
+          "value": "",
+          "comment": "Deslocar a página até ao botão de jogo contra o robot."
+        },
+        {
+          "id": "318c19d0-e84b-4497-b00b-97d5f931180b",
+          "command": "click",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "",
+          "comment": "Iniciar uma partida contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "cdc56ede-8269-47b4-99e7-fa3c50b9c7db",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento do modo de jogo e do eventual pedido de consentimento."
+        },
+        {
+          "id": "95380670-84bf-45d3-9db4-1847621178bb",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "b2631d8e-68b9-4b11-884e-0e6a7a04cae2",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "db8633c8-2594-4b7c-9e26-a1483c5d113c",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "bba40ed9-e936-43b0-bd2e-90caaf454330",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "32681403-fb0a-42ae-b1c2-2a90f5963127",
+          "command": "executeScript",
+          "target": "return Array.from(document.querySelectorAll('app-guest-registration-dialog input')).some(e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden' && !e.disabled) ? 1 : 0;",
+          "value": "needsNickname",
+          "comment": "Verificar se o formulário visível de nickname está presente."
+        },
+        {
+          "id": "dfb27863-bb38-400f-bb4b-e96fae36f801",
+          "command": "if",
+          "target": "Number(${needsNickname}) === 1",
+          "value": "",
+          "comment": "Preencher o nickname apenas quando o formulário está presente."
+        },
+        {
+          "id": "e24ca135-ec37-4304-b144-ef550ce4e89f",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "15000",
+          "comment": "Aguardar pelo campo de nickname."
+        },
+        {
+          "id": "462715a5-c745-430f-96a5-238ec62cd455",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "",
+          "comment": "Selecionar o campo de nickname."
+        },
+        {
+          "id": "a6c98332-9690-49d8-b943-20ae197bf4eb",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "Player129803",
+          "comment": "Introduzir o nickname do jogador."
+        },
+        {
+          "id": "5e62fb8b-3d36-4fec-b0a8-25f762de9208",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog .align-items-center > .btn",
+          "value": "",
+          "comment": "Confirmar o nickname do jogador."
+        },
+        {
+          "id": "14543be2-0b62-479a-83f1-5cae84740a37",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar o preenchimento opcional do nickname."
+        },
+        {
+          "id": "d4d5d68d-ba20-46c3-a77f-3a59aca0ec66",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da partida e do eventual pedido de consentimento."
+        },
+        {
+          "id": "2d760500-4cb0-4448-9ca4-42704686486d",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "929f71dd-b42e-4c28-a56b-2d2f44225dfe",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "fbb13cdd-d7f2-4d85-96ff-feecc82647fd",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "a4a94ecb-6a88-423f-b9ab-935f600ccac3",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "7eff06f0-6d2f-4b0e-a324-6e2154bd05fe",
+          "command": "waitForElementVisible",
+          "target": "css=.opponent app-battleship-board table",
+          "value": "20000",
+          "comment": "Aguardar o tabuleiro adversário da partida."
+        },
+        {
+          "id": "6531824f-2b63-473e-9b83-8fee714be2bb",
+          "command": "waitForElementPresent",
+          "target": "xpath=//app-battleship-board//table[count(.//td[contains(@class,\"cell-\")]) >= 100][count(//app-battleship-board//table[count(.//td[contains(@class,\"cell-\")]) >= 100]) >= 2]",
+          "value": "20000",
+          "comment": "Aguardar dois tabuleiros com cem células de jogo."
+        },
+        {
+          "id": "a6ada917-a03c-4fd4-a962-99b28e043433",
+          "command": "executeScript",
+          "target": "return Array.from(document.querySelectorAll('app-battleship-board')).filter(b=>!b.closest('.opponent')).some(b=>b.querySelectorAll('.ship-cell').length>0);",
+          "value": "fleetPresent",
+          "comment": "Verificar a presença de células de barco no tabuleiro próprio."
+        },
+        {
+          "id": "4d6f5070-e15e-41e0-9d19-b2f225100e0e",
+          "command": "assert",
+          "target": "fleetPresent",
+          "value": "true",
+          "comment": "Confirmar que a frota do jogador é apresentada."
+        }
+      ]
+    },
+    {
+      "id": "1d08e893-5257-4380-b823-68b842f24dc0",
+      "name": "UserStoryTest11",
+      "commands": [
+        {
+          "id": "4f56905c-a000-4ae2-a084-4427e9602fe5",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": "",
+          "comment": "Abrir a página da batalha naval."
+        },
+        {
+          "id": "340f5227-3b08-4d99-bca9-6ce94e1a1895",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da página e do eventual pedido de consentimento."
+        },
+        {
+          "id": "0b23b46d-dcbb-4aab-b2d8-e07e7ddf01cf",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "e3bea5f4-8de9-480c-8cfd-4ccba32a1f03",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "0bd8bcec-30fd-4c42-b05f-72ad8d6a9624",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "0728df7f-fd82-4a92-b6a6-2988564c00af",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "6f441fd7-5328-4522-946a-274057ef89c9",
+          "command": "waitForElementPresent",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "15000",
+          "comment": "Aguardar o botão de jogo contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "6f7f9d55-b8a3-42a9-9b6f-e14ea6e6cc3d",
+          "command": "runScript",
+          "target": "const b = Array.from(document.querySelectorAll('span.front,button')).find(e => e.textContent.trim() === 'Play vs robot'); if (b) b.scrollIntoView({block:'center'});",
+          "value": "",
+          "comment": "Deslocar a página até ao botão de jogo contra o robot."
+        },
+        {
+          "id": "020605f5-2853-499b-8194-97e421964812",
+          "command": "click",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "",
+          "comment": "Iniciar uma partida contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "5ac4cc96-c8be-4638-95bc-ac273b00003b",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento do modo de jogo e do eventual pedido de consentimento."
+        },
+        {
+          "id": "3201f219-9396-4551-a818-a06a46cb21b4",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "7189db68-d3ef-457a-a37f-60cb56a43c49",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "b850d9c8-aabe-4a8e-9059-9d9232a75672",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "dcdf7f60-8988-424e-afa6-0fb41b4cf667",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "d9a7ada9-1318-490e-b01e-23802f96799e",
+          "command": "executeScript",
+          "target": "return Array.from(document.querySelectorAll('app-guest-registration-dialog input')).some(e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden' && !e.disabled) ? 1 : 0;",
+          "value": "needsNickname",
+          "comment": "Verificar se o formulário visível de nickname está presente."
+        },
+        {
+          "id": "238ca7d1-6f82-4bcd-b338-caaf286c5c25",
+          "command": "if",
+          "target": "Number(${needsNickname}) === 1",
+          "value": "",
+          "comment": "Preencher o nickname apenas quando o formulário está presente."
+        },
+        {
+          "id": "e7bb3935-b2a1-4c88-a628-7c8706a0fd4a",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "15000",
+          "comment": "Aguardar pelo campo de nickname."
+        },
+        {
+          "id": "eb2df659-7c18-4074-9ca8-23c38e034bad",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "",
+          "comment": "Selecionar o campo de nickname."
+        },
+        {
+          "id": "a3e699d2-1019-480c-b045-a6381722c11c",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "Player129803",
+          "comment": "Introduzir o nickname do jogador."
+        },
+        {
+          "id": "ae6e9812-48a8-4e3d-8891-f891b470217c",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog .align-items-center > .btn",
+          "value": "",
+          "comment": "Confirmar o nickname do jogador."
+        },
+        {
+          "id": "1aed31cb-9809-4316-89a7-eb377c485050",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar o preenchimento opcional do nickname."
+        },
+        {
+          "id": "bfc3b1c9-cd92-4641-a1b3-51a20864eccc",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da partida e do eventual pedido de consentimento."
+        },
+        {
+          "id": "413daf5c-0376-4a51-a8ff-85b3674adc43",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "57812d50-acba-45d4-8c34-28eb37988614",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "f66a041b-1107-424b-a66c-1d4b9a02cea8",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "f3927e59-f1d0-4bb7-ad77-5e250f403ee4",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "e0007cfc-96ac-4fb5-879f-6aecac35ebcf",
+          "command": "waitForElementVisible",
+          "target": "css=.opponent app-battleship-board table",
+          "value": "20000",
+          "comment": "Aguardar o tabuleiro adversário da partida."
+        },
+        {
+          "id": "b549f728-a731-434c-a786-0b62a8dc4aab",
+          "command": "store",
+          "target": "-1",
+          "value": "shotIndex",
+          "comment": "Inicializar a identificação da célula a atacar."
+        },
+        {
+          "id": "189922ed-b018-419a-b6b4-c1727ae55bd6",
+          "command": "store",
+          "target": "0",
+          "value": "shotChanged",
+          "comment": "Inicializar o estado de validação do disparo."
+        },
+        {
+          "id": "da3e420f-a5c9-416c-97de-3622091e39f3",
+          "command": "store",
+          "target": "0",
+          "value": "attempts",
+          "comment": "Inicializar o contador de tentativas."
+        },
+        {
+          "id": "87e36a27-0a91-41e9-8c97-2c52aa7a4071",
+          "command": "while",
+          "target": "Number(${shotChanged}) === 0 && Number(${attempts}) < 30",
+          "value": "",
+          "comment": "Aguardar a vez do jogador e tentar o disparo até confirmar a mudança de estado."
+        },
+        {
+          "id": "f3afa559-8b67-46c2-9877-56b14f97778a",
+          "command": "executeScript",
+          "target": "const board=document.querySelector('.opponent app-battleship-board');\nif(!board || board.closest('.inactive') || board.querySelector('table.inactive')) return -1;\nconst cells=Array.from(board.querySelectorAll('td[class*=\"cell-\"]'));\nconst untouched=c=>c.classList.contains('null');\nconst available=c=>untouched(c) && c.getClientRects().length>0 && !c.closest('.inactive');\nconst fire=c=>{\n  const svg=c.querySelector('svg.intersection:not(.no-hit)');\n  const target=svg || c;\n  target.scrollIntoView({block:'nearest',inline:'nearest'});\n  const r=target.getBoundingClientRect();\n  const x=r.left+r.width/2,y=r.top+r.height/2;\n  const hit=document.elementFromPoint(x,y);\n  const el=hit && target.contains(hit) ? hit : target;\n  el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,composed:true,view:window,clientX:x,clientY:y,button:0}));\n};\nconst previous=Number(${shotIndex});\nif(previous>=0){\n  const c=cells[previous];\n  if(c && available(c)) fire(c);\n  return previous;\n}\nconst idx=cells.findIndex(available);\nif(idx>=0) fire(cells[idx]);\nreturn idx;",
+          "value": "shotIndex",
+          "comment": "Selecionar uma célula adversária intacta e efetuar o disparo através do elemento DOM."
+        },
+        {
+          "id": "07c948f4-a9a2-4e17-b610-f4d3a1061405",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar a resposta do jogo."
+        },
+        {
+          "id": "080ceb78-4efc-4845-9965-b82f15f9deb8",
+          "command": "executeScript",
+          "target": "const b=document.querySelector('.opponent app-battleship-board');\nconst c=b && Array.from(b.querySelectorAll('td[class*=\"cell-\"]'))[Number(${shotIndex})];\nreturn c && !c.classList.contains('null') ? 1 : 0;",
+          "value": "shotChanged",
+          "comment": "Verificar se a célula atacada deixou de estar no estado inicial."
+        },
+        {
+          "id": "e32ad464-5c61-4054-91af-c4eae2f0ef23",
+          "command": "executeScript",
+          "target": "return Number(${attempts}) + 1;",
+          "value": "attempts",
+          "comment": "Incrementar o contador de tentativas."
+        },
+        {
+          "id": "a53131f5-4ba4-41ff-a16b-7ae0bc1685d1",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar o ciclo de tentativas."
+        },
+        {
+          "id": "c1596f02-b5ac-466e-a392-416ac4f44387",
+          "command": "executeScript",
+          "target": "return Number(${shotIndex}) >= 0;",
+          "value": "shotSelected",
+          "comment": "Verificar se foi encontrada uma célula adversária válida."
+        },
+        {
+          "id": "1cda5e8d-eb4c-426f-8360-3fd5788e4a45",
+          "command": "assert",
+          "target": "shotSelected",
+          "value": "true",
+          "comment": "Confirmar que uma célula adversária foi selecionada."
+        },
+        {
+          "id": "fcd1e11e-4568-4cd6-bd03-721d3b409c36",
+          "command": "executeScript",
+          "target": "return Number(${shotChanged}) === 1;",
+          "value": "shotConfirmed",
+          "comment": "Verificar se o disparo alterou o estado da célula."
+        },
+        {
+          "id": "d6bbd2fb-2192-4d62-9937-698eef11f50e",
+          "command": "assert",
+          "target": "shotConfirmed",
+          "value": "true",
+          "comment": "Confirmar que o disparo foi efetivamente registado."
+        }
+      ]
+    },
+    {
+      "id": "2e574eb6-ecf7-4588-b2cc-e351f38f56f2",
+      "name": "UserStoryTest12",
+      "commands": [
+        {
+          "id": "48e04c5a-c89f-4350-b316-05db3bb51f76",
+          "command": "open",
+          "target": "https://papergames.io/en/battleship",
+          "value": "",
+          "comment": "Abrir a página da batalha naval."
+        },
+        {
+          "id": "ad5bb6fe-694a-4ef0-887d-a8263d3f3062",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da página e do eventual pedido de consentimento."
+        },
+        {
+          "id": "2ea1e812-b079-41ad-9971-2478cf58dfe4",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "3a76c953-09b4-4f89-a1e6-25c3ab03324b",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "65400612-58e8-4ad5-8007-7275f20334ca",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "bc10dc3e-1592-497c-8ff2-d8b044235535",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "b03657a4-5168-42e7-82ae-0ef010f5ad87",
+          "command": "waitForElementPresent",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "15000",
+          "comment": "Aguardar o botão de jogo contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "f2c2e29b-c87c-42a8-ab6a-4f783da573fb",
+          "command": "runScript",
+          "target": "const b = Array.from(document.querySelectorAll('span.front,button')).find(e => e.textContent.trim() === 'Play vs robot'); if (b) b.scrollIntoView({block:'center'});",
+          "value": "",
+          "comment": "Deslocar a página até ao botão de jogo contra o robot."
+        },
+        {
+          "id": "1a5d5404-45ba-4149-8c40-6654cfcc44c2",
+          "command": "click",
+          "target": "xpath=//span[contains(concat(' ',normalize-space(@class),' '),' front ') and normalize-space(.)='Play vs robot'] | //button[normalize-space(.)='Play vs robot']",
+          "value": "",
+          "comment": "Iniciar uma partida contra o robot.",
+          "targets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ],
+          "fallbackTargets": [
+            [
+              "xpath=(//app-juicy-button[contains(normalize-space(.),'Play vs robot')]//*[contains(concat(' ',normalize-space(@class),' '),' front ')] | //button[contains(normalize-space(.),'Play vs robot')])[last()]",
+              "xpath:innerText"
+            ],
+            [
+              "css=app-juicy-button:nth-of-type(2) .front > span",
+              "css:finder"
+            ]
+          ]
+        },
+        {
+          "id": "deec7817-1137-4e0c-a3af-431d293d46d2",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento do modo de jogo e do eventual pedido de consentimento."
+        },
+        {
+          "id": "1f969d4b-6768-4b81-a843-12e4225dc5bf",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "b13e197b-d374-4d8e-ba63-10851192c4d1",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "6d01f116-7d88-4aec-9c5b-fa1c696df160",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "77a3bb3f-a6f0-4991-aea6-f15f13d4ab3e",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "89066a54-03bc-4707-85ac-947c5a656f5d",
+          "command": "executeScript",
+          "target": "return Array.from(document.querySelectorAll('app-guest-registration-dialog input')).some(e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden' && !e.disabled) ? 1 : 0;",
+          "value": "needsNickname",
+          "comment": "Verificar se o formulário visível de nickname está presente."
+        },
+        {
+          "id": "3c9a5d90-614c-46c7-af10-ddc6bba12535",
+          "command": "if",
+          "target": "Number(${needsNickname}) === 1",
+          "value": "",
+          "comment": "Preencher o nickname apenas quando o formulário está presente."
+        },
+        {
+          "id": "d2a1e22e-d295-4446-9e6e-7526d4618df3",
+          "command": "waitForElementVisible",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "15000",
+          "comment": "Aguardar pelo campo de nickname."
+        },
+        {
+          "id": "aac5948d-93dd-4423-99cc-ee51e47b3d6b",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "",
+          "comment": "Selecionar o campo de nickname."
+        },
+        {
+          "id": "60633618-7c25-4c3c-afe3-db9f49bcb120",
+          "command": "type",
+          "target": "css=app-guest-registration-dialog input",
+          "value": "Player129803",
+          "comment": "Introduzir o nickname do jogador."
+        },
+        {
+          "id": "ea61b0aa-2d0c-465c-af39-2bfa0d5a1566",
+          "command": "click",
+          "target": "css=app-guest-registration-dialog .align-items-center > .btn",
+          "value": "",
+          "comment": "Confirmar o nickname do jogador."
+        },
+        {
+          "id": "baf8c1b7-c9ff-46f6-9f67-d2886dc19beb",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar o preenchimento opcional do nickname."
+        },
+        {
+          "id": "16c398b8-811f-4e76-bf54-abbc46975bab",
+          "command": "pause",
+          "target": "2500",
+          "value": "",
+          "comment": "Aguardar pelo carregamento da partida e do eventual pedido de consentimento."
+        },
+        {
+          "id": "2db2e9b9-e2f8-4aeb-8ee6-20ac65a82383",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar o consentimento publicitário, caso a janela esteja presente."
+        },
+        {
+          "id": "34bfef73-0606-490e-96bb-79e07985a563",
+          "command": "pause",
+          "target": "1200",
+          "value": "",
+          "comment": "Aguardar pelo fecho da janela de consentimento."
+        },
+        {
+          "id": "141b8a34-94e7-4e82-88e1-abfb6657d519",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Voltar a verificar se apareceu um pedido de consentimento tardio."
+        },
+        {
+          "id": "e287d162-d7a8-4d04-a7b2-7194bccc580b",
+          "command": "pause",
+          "target": "1000",
+          "value": "",
+          "comment": "Aguardar pela disponibilização dos controlos da página."
+        },
+        {
+          "id": "5d14b7a2-0979-4df2-9bbf-26c2c3fcbbe7",
+          "command": "waitForElementVisible",
+          "target": "css=.opponent app-battleship-board table",
+          "value": "20000",
+          "comment": "Aguardar o tabuleiro adversário da partida."
+        },
+        {
+          "id": "3afc1801-2bc5-432f-b521-974f9a864b30",
+          "command": "store",
+          "target": "0",
+          "value": "nextCandidate12",
+          "comment": "Inicializar o índice das posições candidatas."
+        },
+        {
+          "id": "384c3024-9c71-422b-8f30-0b917f69a2a2",
+          "command": "store",
+          "target": "nenhuma",
+          "value": "attacked12",
+          "comment": "Inicializar a lista de posições efetivamente atacadas."
+        },
+        {
+          "id": "122c8264-7153-425d-bc60-a46dd34669ac",
+          "command": "store",
+          "target": "-1",
+          "value": "confirmedIndex12",
+          "comment": "Inicializar a posição com resultado confirmado."
+        },
+        {
+          "id": "432ac041-598a-4591-9a6d-ececf0144c64",
+          "command": "store",
+          "target": "0",
+          "value": "attempts12",
+          "comment": "Inicializar o contador de tentativas."
+        },
+        {
+          "id": "decd67de-51b5-4e43-9576-065edd5514e7",
+          "command": "while",
+          "target": "Number(${confirmedIndex12}) < 0 && Number(${attempts12}) < 80",
+          "value": "",
+          "comment": "Repetir até obter um marcador de acerto ou falha, com limite de segurança."
+        },
+        {
+          "id": "8bd623b4-9763-4b28-933e-a62572296ea2",
+          "command": "executeScript",
+          "target": "return (function dismiss(root){   const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();   const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';   const candidates=Array.from(root.querySelectorAll('button,[role=\"button\"],.fc-cta-do-not-consent'));   const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent') || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(s=>['do not consent','reject all','não consentir','rejeitar tudo','recusar tudo'].includes(s))));   if(reject){reject.click();return 1;}   for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}   return 0; })(document);",
+          "value": "consentHandled",
+          "comment": "Recusar um eventual pedido de consentimento antes do disparo."
+        },
+        {
+          "id": "1e43adf6-1837-42e2-bebd-1837afad89c2",
+          "command": "executeScript",
+          "target": "const positions=[44,55,33,66,45,54,22,77,34,65,43,56,11,88,24,75];\nconst index=positions[Number(${nextCandidate12})];\nif(index===undefined) return 0;\nconst board = document.querySelector('.opponent app-battleship-board table');\nif (!board || board.closest('.inactive')) return -1;\nconst turn = Array.from(document.querySelectorAll('body *'))\n  .some(e => e.textContent.trim()==='Attack your opponent!' && e.getClientRects().length>0);\nif (!turn) return -1;\nconst cell = board.querySelector('td.cell-'+Math.floor(index/10)+'-'+(index%10));\nif (!cell || !cell.classList.contains('null') || !cell.querySelector('svg.intersection:not(.no-hit)') || cell.querySelector('.gift,.gift-taken,.hit,.miss')) return 0;\ncell.scrollIntoView({block:'center',inline:'center'});\nconst r = cell.getBoundingClientRect();\nconst at = document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);\nif (!at || !cell.contains(at)) return 0;\ncell.click();\nreturn 1;",
+          "value": "clickStatus12",
+          "comment": "Aguardar a vez do jogador e clicar diretamente numa célula adversária válida."
+        },
+        {
+          "id": "3fa88c9f-7a1e-4f77-9498-ebf448d48ec2",
+          "command": "if",
+          "target": "Number(${clickStatus12}) === 1",
+          "value": "",
+          "comment": "Registar apenas as posições em que o clique foi efetuado."
+        },
+        {
+          "id": "1c68e4ec-977e-4143-a2ab-631de1b571e5",
+          "command": "executeScript",
+          "target": "return '${attacked12}' + ',' + [44,55,33,66,45,54,22,77,34,65,43,56,11,88,24,75][Number(${nextCandidate12})];",
+          "value": "attacked12",
+          "comment": "Guardar a posição efetivamente atacada."
+        },
+        {
+          "id": "3fc3b04f-c2b1-4763-a90a-62427024db98",
+          "command": "pause",
+          "target": "5000",
+          "value": "",
+          "comment": "Aguardar a apresentação do resultado do disparo."
+        },
+        {
+          "id": "4063e975-3e58-4a91-af53-0363aaee3633",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar o registo da posição atacada."
+        },
+        {
+          "id": "b7874ee5-9440-420c-8897-a74d07a9bd6a",
+          "command": "if",
+          "target": "Number(${clickStatus12}) >= 0 && Number(${nextCandidate12}) < 16",
+          "value": "",
+          "comment": "Avançar para outra posição quando a atual já foi processada."
+        },
+        {
+          "id": "53b149b5-79be-48aa-8a47-39d1abe29681",
+          "command": "executeScript",
+          "target": "return Number(${nextCandidate12}) + 1;",
+          "value": "nextCandidate12",
+          "comment": "Selecionar a próxima posição candidata."
+        },
+        {
+          "id": "8dfd628a-fc18-4fc2-859d-0a7351b5be1b",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar a atualização da posição candidata."
+        },
+        {
+          "id": "a4f8d0c7-ff64-459a-b721-8ee8b76a8966",
+          "command": "executeScript",
+          "target": "function readResult(index, scroll) {\nconst board = document.querySelector('.opponent app-battleship-board table');\nconst cell = board && board.querySelector('td.cell-'+Math.floor(index/10)+'-'+(index%10));\nif (!cell) return null;\nif (scroll) cell.scrollIntoView({block:'center',inline:'center'});\nconst visible = e => {\n  if (!e || !e.getClientRects().length) return false;\n  const r=e.getBoundingClientRect(), s=getComputedStyle(e);\n  return r.width>0 && r.height>0 && s.display!=='none' && s.visibility!=='hidden' && Number(s.opacity)>0;\n};\nconst hit = cell.querySelector('.hit.fire,.hit.skull,.ship-cell.circle-dark');\nif (visible(hit)) return 'ACERTO';\nconst miss = cell.matches('.miss') ? cell : cell.querySelector('.miss');\nif (visible(miss)) return 'FALHA';\nconst noHit = cell.querySelector('svg.intersection.no-hit');\nif (!cell.classList.contains('null') && !cell.querySelector('.gift,.gift-taken') && visible(noHit)) return 'FALHA';\nreturn null;\n}\nconst ids='${attacked12}'.split(',').filter(s=>/^\\d+$/.test(s)).map(Number);\nfor (const index of ids) { if(readResult(index,false)) return index; }\nreturn -1;",
+          "value": "confirmedIndex12",
+          "comment": "Procurar um indicador de acerto ou falha nas posições efetivamente atacadas."
+        },
+        {
+          "id": "6db7b9da-a393-4de6-8043-dabf34d9a2de",
+          "command": "executeScript",
+          "target": "return Number(${attempts12}) + 1;",
+          "value": "attempts12",
+          "comment": "Incrementar o contador de tentativas."
+        },
+        {
+          "id": "f737d60f-ccd8-43bd-9e54-757b61905415",
+          "command": "pause",
+          "target": "350",
+          "value": "",
+          "comment": "Aguardar pela atualização do tabuleiro ou pelo turno do jogador."
+        },
+        {
+          "id": "e87ff635-2beb-4e90-a65e-722aee10414a",
+          "command": "end",
+          "target": "",
+          "value": "",
+          "comment": "Terminar o ciclo de tentativas."
+        },
+        {
+          "id": "e40c3414-9e5f-40e5-8631-b81f08c59a11",
+          "command": "executeScript",
+          "target": "return Number(${confirmedIndex12}) >= 0;",
+          "value": "shotConfirmed12",
+          "comment": "Verificar que foi identificado um resultado de disparo."
+        },
+        {
+          "id": "aea093af-c230-40b5-88dd-8626d54ab141",
+          "command": "assert",
+          "target": "shotConfirmed12",
+          "value": "true",
+          "comment": "Confirmar que uma posição atacada apresenta um resultado de disparo."
+        },
+        {
+          "id": "11dd4c4a-7a37-4918-9908-9b9b0671618d",
+          "command": "executeScript",
+          "target": "function readResult(index, scroll) {\nconst board = document.querySelector('.opponent app-battleship-board table');\nconst cell = board && board.querySelector('td.cell-'+Math.floor(index/10)+'-'+(index%10));\nif (!cell) return null;\nif (scroll) cell.scrollIntoView({block:'center',inline:'center'});\nconst visible = e => {\n  if (!e || !e.getClientRects().length) return false;\n  const r=e.getBoundingClientRect(), s=getComputedStyle(e);\n  return r.width>0 && r.height>0 && s.display!=='none' && s.visibility!=='hidden' && Number(s.opacity)>0;\n};\nconst hit = cell.querySelector('.hit.fire,.hit.skull,.ship-cell.circle-dark');\nif (visible(hit)) return 'ACERTO';\nconst miss = cell.matches('.miss') ? cell : cell.querySelector('.miss');\nif (visible(miss)) return 'FALHA';\nconst noHit = cell.querySelector('svg.intersection.no-hit');\nif (!cell.classList.contains('null') && !cell.querySelector('.gift,.gift-taken') && visible(noHit)) return 'FALHA';\nreturn null;\n}\nreturn readResult(Number(${confirmedIndex12}),true) || 'SEM_RESULTADO';",
+          "value": "visualResult12",
+          "comment": "Identificar o indicador visível de acerto ou falha na posição confirmada."
+        },
+        {
+          "id": "64bc912f-a197-4b0c-9dfc-15e3804c569a",
+          "command": "executeScript",
+          "target": "return ['ACERTO','FALHA'].includes('${visualResult12}');",
+          "value": "resultVisible12",
+          "comment": "Verificar que o resultado visual corresponde a um acerto ou a uma falha."
+        },
+        {
+          "id": "a365b83e-6a65-4ab2-bdbf-ff09c42134fd",
+          "command": "assert",
+          "target": "resultVisible12",
+          "value": "true",
+          "comment": "Confirmar que o jogo apresenta visualmente o resultado do ataque."
+        }
+      ]
+    }
+  ],
+  "snapshot": {
+    "dependencies": {},
+    "tests": [],
+    "jest": {
+      "extraGlobals": []
+    }
+  }
+}
