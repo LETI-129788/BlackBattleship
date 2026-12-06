@@ -84,11 +84,17 @@ public class UserStory1SelenidePage {
      */
     public String getDisplayedNickname() {
         return Wait().withTimeout(TIMEOUT).until(driver -> {
-            if (roomProfileNickname.is(visible) && !roomProfileNickname.getText().trim().isEmpty()) {
-                return roomProfileNickname.getText().trim();
+            if (roomProfileNickname.is(visible)) {
+                String text = roomProfileNickname.getText().trim();
+                if (!text.isEmpty()) {
+                    return text;
+                }
             }
-            if (sidebarNickname.is(visible) && !sidebarNickname.getText().trim().isEmpty()) {
-                return sidebarNickname.getText().trim();
+            if (sidebarNickname.is(visible)) {
+                String text = sidebarNickname.getText().trim();
+                if (!text.isEmpty()) {
+                    return text;
+                }
             }
             return null;
         });
