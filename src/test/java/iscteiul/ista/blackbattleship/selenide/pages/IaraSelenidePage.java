@@ -94,7 +94,7 @@ public class IaraSelenidePage {
             }
             int index = positions[next];
             try {
-                executeJavaScript(BattleshipPage.COOKIES);
+                SelenideHelper.dismissCookies();
                 Number status = executeJavaScript(CLICK_CELL, index);
                 if (status == null || status.intValue() == -1) {
                     sleep(350);

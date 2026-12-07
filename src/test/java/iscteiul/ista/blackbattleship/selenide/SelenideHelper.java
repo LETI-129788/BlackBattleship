@@ -2,7 +2,6 @@ package iscteiul.ista.blackbattleship.selenide;
 
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.ex.UIAssertionError;
-import iscteiul.ista.blackbattleship.BattleshipPage;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriverException;
 
@@ -24,12 +23,26 @@ public final class SelenideHelper {
     private SelenideHelper() {
     }
 
+    private static final String DISMISS_CONSENT_SCRIPT = """
+            return (function dismiss(root){
+              const norm=s=>(s||'').replace(/\\s+/g,' ').trim().toLowerCase();
+              const visible=e=>e.getClientRects().length>0 && getComputedStyle(e).visibility!=='hidden';
+              const candidates=Array.from(root.querySelectorAll('button,[role="button"],.fc-cta-do-not-consent'));
+              const reject=candidates.find(e=>visible(e) && (e.classList.contains('fc-cta-do-not-consent')
+                || [norm(e.innerText),norm(e.textContent),norm(e.getAttribute('aria-label'))].some(
+                  s=>['do not consent','reject all','disagree','decline','não consentir','rejeitar tudo','recusar tudo','discordo'].includes(s))));
+              if(reject){reject.click();return 1;}
+              for(const f of root.querySelectorAll('iframe')){try{if(f.contentDocument && dismiss(f.contentDocument))return 1;}catch(e){}}
+              return 0;
+            })(document);
+            """;
+
     /**
      * Tenta fechar o diálogo de consentimento de cookies caso esteja visível.
      */
     public static void dismissCookies() {
         try {
-            executeJavaScript(BattleshipPage.COOKIES);
+            executeJavaScript(DISMISS_CONSENT_SCRIPT);
         } catch (WebDriverException ignored) {
         }
     }
