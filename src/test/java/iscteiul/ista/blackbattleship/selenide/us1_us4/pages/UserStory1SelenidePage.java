@@ -1,15 +1,13 @@
 package iscteiul.ista.blackbattleship.selenide.us1_us4.pages;
 
 import com.codeborne.selenide.SelenideElement;
-import iscteiul.ista.blackbattleship.BattleshipPage;
+import iscteiul.ista.blackbattleship.selenide.SelenideHelper;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
 
-import static com.codeborne.selenide.Condition.enabled;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.Wait;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.Selenide.page;
 import static com.codeborne.selenide.Selenide.sleep;
@@ -44,10 +42,11 @@ public class UserStory1SelenidePage {
      * @return instância inicializada de UserStory1SelenidePage
      */
     public static UserStory1SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(URL);
         getWebDriver().manage().window().maximize();
-        sleep(2000);
-        executeJavaScript(BattleshipPage.COOKIES);
+        sleep(1500);
+        SelenideHelper.dismissCookies();
         return page(UserStory1SelenidePage.class);
     }
 
@@ -57,24 +56,11 @@ public class UserStory1SelenidePage {
      * @param nickname nome de utilizador a definir
      */
     public void defineNickname(String nickname) {
-        playVsRobotButton.shouldBe(visible, TIMEOUT).scrollIntoView("{block:'center'}");
-        Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
-            try {
-                playVsRobotButton.click();
-                return true;
-            } catch (org.openqa.selenium.ElementClickInterceptedException e) {
-                return false;
-            }
-        });
-        sleep(1200);
-        executeJavaScript(BattleshipPage.COOKIES);
-
-        nicknameInput.shouldBe(visible, TIMEOUT).setValue(nickname);
-        continueButton.shouldBe(enabled, TIMEOUT).click();
-
-        sleep(1500);
-        executeJavaScript(BattleshipPage.COOKIES);
+        SelenideHelper.safeClick(playVsRobotButton);
+        SelenideHelper.safeSetValue(nicknameInput, nickname);
+        SelenideHelper.safeClick(continueButton);
+        sleep(1000);
+        SelenideHelper.dismissCookies();
     }
 
     /**

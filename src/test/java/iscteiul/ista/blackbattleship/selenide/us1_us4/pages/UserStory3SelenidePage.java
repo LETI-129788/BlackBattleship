@@ -1,15 +1,13 @@
 package iscteiul.ista.blackbattleship.selenide.us1_us4.pages;
 
 import com.codeborne.selenide.SelenideElement;
-import iscteiul.ista.blackbattleship.BattleshipPage;
+import iscteiul.ista.blackbattleship.selenide.SelenideHelper;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
 
 import static com.codeborne.selenide.Condition.enabled;
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.Wait;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.Selenide.page;
 import static com.codeborne.selenide.Selenide.sleep;
@@ -42,10 +40,11 @@ public class UserStory3SelenidePage {
      * @return instância inicializada de UserStory3SelenidePage
      */
     public static UserStory3SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(URL);
         getWebDriver().manage().window().maximize();
-        sleep(2000);
-        executeJavaScript(BattleshipPage.COOKIES);
+        sleep(1500);
+        SelenideHelper.dismissCookies();
         return page(UserStory3SelenidePage.class);
     }
 
@@ -67,18 +66,9 @@ public class UserStory3SelenidePage {
      * @return true se o diálogo de convidado abrir ou a navegação de sala iniciar
      */
     public boolean selectPlayOnlineMode() {
-        playOnlineButton.shouldBe(visible, TIMEOUT).scrollIntoView("{block:'center'}");
-        Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
-            try {
-                playOnlineButton.click();
-                return true;
-            } catch (org.openqa.selenium.ElementClickInterceptedException e) {
-                return false;
-            }
-        });
+        SelenideHelper.safeClick(playOnlineButton);
         sleep(1200);
-        executeJavaScript(BattleshipPage.COOKIES);
+        SelenideHelper.dismissCookies();
         return guestRegistrationDialog.is(visible) || url().contains("/en/");
     }
 }

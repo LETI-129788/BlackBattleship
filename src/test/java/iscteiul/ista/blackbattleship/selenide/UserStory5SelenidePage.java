@@ -2,16 +2,11 @@
 package iscteiul.ista.blackbattleship.selenide;
 
 import com.codeborne.selenide.SelenideElement;
-import iscteiul.ista.blackbattleship.BattleshipPage;
-import org.openqa.selenium.ElementClickInterceptedException;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
 
 import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Condition.enabled;
-import static com.codeborne.selenide.Selenide.Wait;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.Selenide.page;
 import static com.codeborne.selenide.Selenide.sleep;
@@ -45,10 +40,11 @@ public class UserStory5SelenidePage {
      * @return initialized page object
      */
     public static UserStory5SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(GAME_URL);
         getWebDriver().manage().window().maximize();
-        sleep(2000);
-        executeJavaScript(BattleshipPage.COOKIES);
+        sleep(1500);
+        SelenideHelper.dismissCookies();
         return page(UserStory5SelenidePage.class);
     }
 
@@ -56,23 +52,14 @@ public class UserStory5SelenidePage {
      * Starts a private game.
      */
     public void startPrivateGame() {
-        playWithFriendButton.shouldBe(visible, TIMEOUT).scrollIntoView("{block:'center'}");
-        Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
-            try {
-                playWithFriendButton.click();
-                return true;
-            } catch (ElementClickInterceptedException e) {
-                return false;
-            }
-        });
-        sleep(1000);
-        executeJavaScript(BattleshipPage.COOKIES);
+        SelenideHelper.safeClick(playWithFriendButton);
+        sleep(800);
+        SelenideHelper.dismissCookies();
     }
 
     public void enterNickname(String nickname) {
-        nicknameInput.shouldBe(visible, TIMEOUT).setValue(nickname);
-        continueButton.shouldBe(enabled, TIMEOUT).click();
+        SelenideHelper.safeSetValue(nicknameInput, nickname);
+        SelenideHelper.safeClick(continueButton);
     }
     /**
      * Checks that the invitation link is visible.

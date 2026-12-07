@@ -4,8 +4,10 @@ import com.codeborne.selenide.logevents.SelenideLogger;
 import io.qameta.allure.*;
 import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.*;
+import org.openqa.selenium.PageLoadStrategy;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import static com.codeborne.selenide.Selenide.page;
 
 import static com.codeborne.selenide.WebDriverRunner.*;
@@ -50,7 +52,9 @@ class UserStory7SelenideTest {
         );
 
         // Second player opens a separate browser session
-        friendDriver = new ChromeDriver();
+        ChromeOptions friendOptions = new ChromeOptions();
+        friendOptions.setPageLoadStrategy(PageLoadStrategy.EAGER);
+        friendDriver = new ChromeDriver(friendOptions);
         setWebDriver(friendDriver);
 
         UserStory7SelenidePage friendPage =
