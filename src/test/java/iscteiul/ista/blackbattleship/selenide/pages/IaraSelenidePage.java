@@ -2,6 +2,7 @@ package iscteiul.ista.blackbattleship.selenide.pages;
 
 import com.codeborne.selenide.SelenideElement;
 import iscteiul.ista.blackbattleship.BattleshipPage;
+import iscteiul.ista.blackbattleship.selenide.SelenideHelper;
 import org.openqa.selenium.support.FindBy;
 import java.time.Duration;
 import java.util.LinkedHashSet;
@@ -32,44 +33,26 @@ public class IaraSelenidePage {
     /** Abre a página e inicia uma partida contra o robot. */
     public void startRobotGame() {
         com.codeborne.selenide.WebDriverRunner.getWebDriver().manage().window().maximize();
-        rejectCookies();
-        robot.shouldBe(visible, TIMEOUT).scrollIntoView(true);
+        sleep(1200);
+        SelenideHelper.dismissCookies();
+        SelenideHelper.safeClick(robot);
         Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
-            return robot.is(clickable);
-        });
-        Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
-            try {
-                robot.click();
-                return true;
-            } catch (com.codeborne.selenide.ex.UIAssertionError | WebDriverException e) {
-                return false;
-            }
-        });
-        rejectCookies();
-        Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
+            SelenideHelper.dismissCookies();
             return nickname.is(visible) || opponent.is(visible);
         });
         if (nickname.is(visible)) {
-            rejectCookies();
-            nickname.shouldBe(visible, TIMEOUT).setValue("Player129803");
-            confirm.shouldBe(clickable, TIMEOUT).click();
+            SelenideHelper.safeSetValue(nickname, "Player129803");
+            SelenideHelper.safeClick(confirm);
         }
-        rejectCookies();
         Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
+            SelenideHelper.dismissCookies();
             return opponent.is(visible);
         });
         opponent.shouldBe(visible, TIMEOUT);
     }
 
     private void rejectCookies() {
-        sleep(1800);
-        executeJavaScript(BattleshipPage.COOKIES);
-        sleep(1000);
-        executeJavaScript(BattleshipPage.COOKIES);
+        SelenideHelper.dismissCookies();
     }
 
     /** @return verdadeiro se a partida foi aberta e o tabuleiro está visível. */

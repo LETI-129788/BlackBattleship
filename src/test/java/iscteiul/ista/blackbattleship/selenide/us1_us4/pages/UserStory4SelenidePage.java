@@ -2,7 +2,7 @@ package iscteiul.ista.blackbattleship.selenide.us1_us4.pages;
 
 import com.codeborne.selenide.ElementsCollection;
 import com.codeborne.selenide.SelenideElement;
-import iscteiul.ista.blackbattleship.BattleshipPage;
+import iscteiul.ista.blackbattleship.selenide.SelenideHelper;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
@@ -10,7 +10,6 @@ import java.time.Duration;
 import static com.codeborne.selenide.CollectionCondition.sizeGreaterThan;
 import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.Wait;
-import static com.codeborne.selenide.Selenide.executeJavaScript;
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.Selenide.page;
 import static com.codeborne.selenide.Selenide.sleep;
@@ -45,8 +44,8 @@ public class UserStory4SelenidePage {
     public static UserStory4SelenidePage openPage() {
         open(URL);
         getWebDriver().manage().window().maximize();
-        sleep(2000);
-        executeJavaScript(BattleshipPage.COOKIES);
+        sleep(1500);
+        SelenideHelper.dismissCookies();
         return page(UserStory4SelenidePage.class);
     }
 
@@ -65,18 +64,9 @@ public class UserStory4SelenidePage {
      * Navega para a página completa da classificação através da ligação "See all".
      */
     public void openFullLeaderboard() {
-        seeAllLink.shouldBe(visible, TIMEOUT).scrollIntoView("{block:'center'}");
-        Wait().withTimeout(TIMEOUT).until(driver -> {
-            executeJavaScript(BattleshipPage.COOKIES);
-            try {
-                seeAllLink.click();
-                return true;
-            } catch (com.codeborne.selenide.ex.UIAssertionError | org.openqa.selenium.WebDriverException e) {
-                return false;
-            }
-        });
+        SelenideHelper.safeClick(seeAllLink);
         sleep(1200);
-        executeJavaScript(BattleshipPage.COOKIES);
+        SelenideHelper.dismissCookies();
     }
 
     /**
