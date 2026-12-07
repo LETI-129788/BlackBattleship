@@ -40,6 +40,7 @@ public class UserStory5SelenidePage {
      * @return initialized page object
      */
     public static UserStory5SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(GAME_URL);
         getWebDriver().manage().window().maximize();
         sleep(1500);

@@ -32,6 +32,7 @@ public class UserStory7SelenidePage {
     private SelenideElement joinPlayButton;
 
     public static UserStory7SelenidePage openGamePage() {
+        SelenideHelper.configureBrowser();
         open(GAME_URL);
         getWebDriver().manage().window().maximize();
         sleep(1500);
@@ -58,6 +59,7 @@ public class UserStory7SelenidePage {
     }
 
     public void openInvitation(String invitationUrl) {
+        SelenideHelper.configureBrowser();
         open(invitationUrl);
         getWebDriver().manage().window().maximize();
         sleep(1500);

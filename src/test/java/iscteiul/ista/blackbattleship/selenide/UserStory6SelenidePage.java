@@ -30,6 +30,7 @@ public class UserStory6SelenidePage {
     private SelenideElement invitationLink;
 
     public static UserStory6SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(GAME_URL);
         getWebDriver().manage().window().maximize();
         sleep(1500);

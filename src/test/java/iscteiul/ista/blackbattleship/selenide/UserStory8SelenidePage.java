@@ -29,6 +29,7 @@ public class UserStory8SelenidePage {
     private SelenideElement continueButton;
 
     public static UserStory8SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(GAME_URL);
         getWebDriver().manage().window().maximize();
         sleep(1500);

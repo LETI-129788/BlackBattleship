@@ -1,7 +1,7 @@
 package iscteiul.ista.blackbattleship.selenide.us1_us4.pages;
 
 import com.codeborne.selenide.SelenideElement;
-import iscteiul.ista.blackbattleship.BattleshipPage;
+import iscteiul.ista.blackbattleship.selenide.SelenideHelper;
 import org.openqa.selenium.support.FindBy;
 
 import java.time.Duration;
@@ -33,10 +33,11 @@ public class UserStory2SelenidePage {
      * @return instância inicializada de UserStory2SelenidePage
      */
     public static UserStory2SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(URL);
         getWebDriver().manage().window().maximize();
-        sleep(2000);
-        executeJavaScript(BattleshipPage.COOKIES);
+        sleep(1500);
+        SelenideHelper.dismissCookies();
         return page(UserStory2SelenidePage.class);
     }
 

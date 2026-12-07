@@ -1,5 +1,6 @@
 package iscteiul.ista.blackbattleship.selenide;
 
+import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.SelenideElement;
 import com.codeborne.selenide.ex.UIAssertionError;
 import org.openqa.selenium.JavascriptExecutor;
@@ -21,6 +22,16 @@ public final class SelenideHelper {
     public static final Duration TIMEOUT = Duration.ofSeconds(20);
 
     private SelenideHelper() {
+    }
+
+    /**
+     * Configura o Selenide com estratégia eager para evitar bloqueios em scripts de anúncios.
+     */
+    public static void configureBrowser() {
+        Configuration.browser = "chrome";
+        Configuration.browserSize = "1440x1000";
+        Configuration.pageLoadStrategy = "eager";
+        Configuration.pageLoadTimeout = 60000;
     }
 
     private static final String DISMISS_CONSENT_SCRIPT = """

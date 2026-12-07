@@ -42,6 +42,7 @@ public class UserStory1SelenidePage {
      * @return instância inicializada de UserStory1SelenidePage
      */
     public static UserStory1SelenidePage openPage() {
+        SelenideHelper.configureBrowser();
         open(URL);
         getWebDriver().manage().window().maximize();
         sleep(1500);
