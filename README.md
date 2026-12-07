@@ -1,5 +1,9 @@
 # BlackBattleship
 
+## Vídeo de Demonstração (Selenide & Allure Report)
+
+- 👉 [Ver vídeo de demonstração no YouTube](https://www.youtube.com/watch?v=siwIVZ2mTnI)
+
 ## Elementos do Grupo
 
 - Iara Oliveira — 129803
